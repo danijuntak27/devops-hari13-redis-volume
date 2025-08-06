@@ -14,7 +14,20 @@ pipeline {
         }
         stage ('Test Endpoint'){
             steps {
-                
+                sh '''
+                sleep 5
+                curl -f http://localhost:5000 || exit 1
+                '''
+            }
+        }
+        stage ('Check Redis Data'){
+            steps {
+                sh 'docker exec redis_service redis-cli GET counter || trus'
+            }
+        }
+        stage('Show Running Containers'){
+            steps{
+                sh 'docker ps'
             }
         }
     }
